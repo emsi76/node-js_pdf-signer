@@ -1,0 +1,39 @@
+# Vorlage für ZimaOS (Custom App) – echte Werte nur in ZimaOS eintragen, nie ins Repository!
+networks:
+  default:
+    name: pdf-signer_default
+services:
+  pdf-signer:
+    command:
+      - server.js
+    container_name: pdf-signer
+    entrypoint:
+      - node
+    environment:
+      API_TOKEN: change-me
+      BASE_URL: https://sign.example.com
+      LOGO_SVG_URL: https://example.com/logo.svg
+    image: node:24-alpine
+    network_mode: bridge
+    ports:
+      - protocol: tcp
+        published: "3080"
+        target: 3000
+    restart: unless-stopped
+    volumes:
+      - source: /DATA/AppData/pdf-signer
+        target: /app
+        type: bind
+    working_dir: /app
+x-casaos:
+  author: self
+  category: self
+  icon: https://icon.casaos.io/main/all/pdf-signer.png
+  index: /
+  main: pdf-signer
+  port_map: "3080"
+  scheme: http
+  store_app_id: pdf-signer
+  title:
+    custom: pdf-signer
+    en_us: pdf-signer
